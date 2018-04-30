@@ -1,5 +1,5 @@
 ## Get first page of results
-```bash
+```
 aws dynamodb query --table-name realworld-dev-articles --index-name updatedAt \
   --key-condition-expression "dummy = :dummy" --filter-expression 'contains(tagList, :tag)' \
   --expression-attribute-values '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
