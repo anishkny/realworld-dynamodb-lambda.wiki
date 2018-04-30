@@ -45,7 +45,8 @@ aws dynamodb query --table-name realworld-dev-articles --index-name updatedAt \
   --expression-attribute-values \
     '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
   --projection-expression "tagList" --no-scan-index-forward --max-items 2 \
-  --starting-token eyJFeGNsdXNpdmVTdabcdEtleSI6IG51bGwsICJib3RvX3RydW5jYXRlX2Ftb3VudCI6IDJ9
+  --starting-token \
+    eyJFeGNsdXNpdmVTdabcdEtleSI6IG51bGwsICJib3RvX3RydW5jYXRlX2Ftb3VudCI6IDJ9
 {
     "Count": 0,
     "Items": [
