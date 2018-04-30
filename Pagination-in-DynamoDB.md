@@ -1,8 +1,10 @@
 ## Get first page of results
 ```
 aws dynamodb query --table-name realworld-dev-articles --index-name updatedAt \
-  --key-condition-expression "dummy = :dummy" --filter-expression 'contains(tagList, :tag)' \
-  --expression-attribute-values '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
+  --key-condition-expression "dummy = :dummy" \
+  --filter-expression 'contains(tagList, :tag)' \
+  --expression-attribute-values \
+    '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
   --projection-expression "tagList" --no-scan-index-forward --max-items 2
 {
     "Count": 10,
@@ -38,8 +40,10 @@ aws dynamodb query --table-name realworld-dev-articles --index-name updatedAt \
 Repeat the same query as above, but add `--starting-token`
 ```
 aws dynamodb query --table-name realworld-dev-articles --index-name updatedAt \
-  --key-condition-expression "dummy = :dummy" --filter-expression 'contains(tagList, :tag)' \
-  --expression-attribute-values '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
+  --key-condition-expression "dummy = :dummy" \
+  --filter-expression 'contains(tagList, :tag)' \
+  --expression-attribute-values \
+    '{ ":dummy": { "S": "OK" }, ":tag": { "S": "tag_mod_2_0" } }' \
   --projection-expression "tagList" --no-scan-index-forward --max-items 2 \
   --starting-token eyJFeGNsdXNpdmVTdabcdEtleSI6IG51bGwsICJib3RvX3RydW5jYXRlX2Ftb3VudCI6IDJ9
 {
